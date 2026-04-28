@@ -1,0 +1,229 @@
+<root>
+<!-- This file contains sample SOAP messages for each operation within Telephony Web Service
+-->
+  
+  
+<!--    ATTACH    -->  
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:attach xmlns:tns1="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">-4083923864797363305</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:attachResponse 
+          soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" 
+          xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+<!--      RELEASE     -->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:release xmlns:tns1="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">31721283855385272</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:releaseResponse 
+           soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" 
+           xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+<!--       MAKE CALL   -->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:makeCall xmlns:tns1="http://TelephonyService.ws.avaya.com">
+         <originatingExtension>4201</originatingExtension>
+         <destinationNumber>4202</destinationNumber>
+      </tns1:makeCall>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">-1977931067447165438</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:makeCallResponse 
+           soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" 
+           xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+
+
+
+<!--       ANSWER ALERTING CALL      -->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:answerAlertingCall xmlns:tns1="http://TelephonyService.ws.avaya.com">
+         <extension>4202</extension>
+      </tns1:answerAlertingCall>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">-3026895737773778819</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:answerAlertingCallResponse 
+           soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" 
+           xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+
+<!--     DISCONNECT ACTIVE CALL         -->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:disconnectActiveCall xmlns:tns1="http://TelephonyService.ws.avaya.com">
+         <extension>4202</extension>
+      </tns1:disconnectActiveCall>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">-1669288402850548047</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:disconnectActiveCallResponse 
+           soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"
+           xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+
+
+<!--     SINGLE STEP CONFERENCE CALL        -->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:singleStepConferenceCall xmlns:tns1="http://TelephonyService.ws.avaya.com">
+         <originatingExtension>4201</originatingExtension>
+         <destinationNumber>4202</destinationNumber>
+      </tns1:singleStepConferenceCall>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">8217581944482810179</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:singleStepConferenceCallResponse 
+           soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" 
+           xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+
+
+
+
+
+<!--      SINGLE STEP TRANSFER CALL         -->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <tns3:sessionID xmlns:tns3="http://xml.avaya.com/ws/session">0</tns3:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tns1:singleStepTransferCall xmlns:tns1="http://TelephonyService.ws.avaya.com">
+         <originatingExtension>4201</originatingExtension>
+         <destinationNumber>4202</destinationNumber>
+      </tns1:singleStepTransferCall>
+   </soapenv:Body>
+</soapenv:Envelope>
+
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <soapenv:Header>
+      <ns1:sessionID soapenv:mustUnderstand="0" xsi:type="xsd:string"
+          xmlns:ns1="http://xml.avaya.com/ws/session">695301640689462729</ns1:sessionID>
+   </soapenv:Header>
+   <soapenv:Body>
+      <ns2:singleStepTransferCallResponse 
+            soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" 
+            xmlns:ns2="http://TelephonyService.ws.avaya.com" />
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+
+
+
+
+</root>

@@ -1,0 +1,97 @@
+<project name="exampleApps" default="buildAll" basedir="..">
+	<property name="build" value="build"/>
+    <property name="webapp.name"     value="telSvcWebPortal"/>
+    <property name="portal.name"     value="telephonyPortal"/>
+    <property name="webapps.base"   value="${basedir}/src/sampleapps/telSvcWebPortal"/>
+    <property name="webapps.build"   value="${webapps.base}/build"/>
+    <property name="webapps.src"   value="${webapps.base}/webapps"/>
+    <property name="sampleapps" value="sampleapps"/>
+
+    <path id="webapp.lib">
+        <pathelement path="${classpath}"/>
+        <fileset dir="${webapps.base}/third_party">
+            <include name="**/*.jar"/>
+        </fileset>
+        <fileset dir="lib">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+
+	<path id="src">
+		<pathelement path="src"/>
+	</path>
+	<path id="resources">
+		<pathelement path="resources"/>
+	</path>
+
+	<path id="lib">
+		<fileset dir="lib">
+			<include name="*.jar"/>
+		</fileset>
+	</path>
+	
+	<path id="run">
+		<pathelement path="${build}"/>
+		<path refid="lib"/>
+		<path refid="resources"/>
+	</path>
+	
+	<target name="clean">
+		<delete dir="${build}"/>
+	</target>
+
+	<target name="stage">
+		<mkdir dir="${build}"/>
+	</target>
+	
+	<target name="buildAll"
+		depends="buildTelSvcGuiClient,buildTelSvcWebPortal">
+	</target>
+		
+	<!-- begin telSvcGuiClient app -->
+	<target name="buildTelSvcGuiClient" depends="stage">
+		<javac debug="true" destdir="${build}">	
+			<src refid="src"/>
+			<classpath refid="lib"/>
+			<include name="sampleapps/telSvcGuiClient/*.java"/>
+		</javac>
+	</target>
+	
+	<target name="runTelSvcGuiClient" depends="buildTelSvcGuiClient">
+		<java fork="yes" classname="telSvcGuiClient.TelSvcGuiClient">
+			<classpath refid="run"/>
+            <jvmarg value="-Djavax.net.ssl.trustStore=bin/myKeystore"/>
+            <jvmarg value="-Djavax.net.ssl.trustStorePassword=password"/>
+		</java>
+	</target>
+	<!-- end telSvcGuiClient app -->
+
+    <!-- begin Telephony Portal app -->
+    <target name="buildTelSvcWebPortal" depends="stage">
+        <mkdir dir="${build}/${sampleapps}/${webapp.name}"/>
+        <mkdir dir="${build}/${sampleapps}/${webapp.name}"/>
+        <mkdir dir="${build}/${sampleapps}/${webapp.name}/WEB-INF"/>
+        <mkdir dir="${build}/${sampleapps}/${webapp.name}/WEB-INF/classes"/>
+        <mkdir dir="${build}/${sampleapps}/${webapp.name}/WEB-INF/lib"/>
+        <javac srcdir="${webapps.src}/${portal.name}/WEB-INF/classes" destdir="${build}/${sampleapps}/${webapp.name}/WEB-INF/classes"
+            source="1.5" deprecation="on" debug="on" optimize="on">
+            <compilerarg value="-Xlint:unchecked"/>
+            <classpath>
+            <path refid="webapp.lib"/>
+            <fileset dir="${webapps.src}/${portal.name}/WEB-INF/lib">
+                <include name="**/*.jar"/>
+            </fileset>
+        </classpath>
+        </javac>
+
+        <copy todir="${build}/${sampleapps}/${webapp.name}" includeEmptyDirs="false">
+            <fileset dir="${webapps.src}/${portal.name}">
+                <exclude name="**/*.java"/>
+            </fileset>
+        </copy>
+
+        <zip destfile="${build}/${webapp.name}.war" basedir="${build}/${sampleapps}/${webapp.name}" includes="**/*"/>
+    </target>
+    <!-- end Telephony Portal app -->
+
+</project>

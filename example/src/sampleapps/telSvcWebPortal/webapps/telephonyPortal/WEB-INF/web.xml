@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE web-app
+    PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+    "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app>
+	<display-name>Telephony Service Web Portal</display-name>
+    <description>Web interface to make, transfer, drop, or answer calls.</description>
+
+    <!-- Define servlet-mapped and path-mapped example filters -->
+    <filter>
+        <filter-name>Authentication and Authorization Filter</filter-name>
+        <filter-class>com.avaya.aes.telephonyPortal.AuthFilter</filter-class>
+    </filter>
+
+    <!-- Define filter mappings for the defined filters -->
+    <filter-mapping>
+        <filter-name>Authentication and Authorization Filter</filter-name>
+		<servlet-name>Controller</servlet-name>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>Authentication and Authorization Filter</filter-name>
+        <url-pattern>*.jsp</url-pattern>
+    </filter-mapping>
+
+    <servlet>
+        <servlet-name>Controller</servlet-name>
+        <servlet-class>com.avaya.aes.telephonyPortal.Controller</servlet-class>
+        <init-param>
+            <param-name>ShowURLs</param-name>
+            <param-value>0</param-value>
+        </init-param>
+        <init-param>
+            <param-name>TelephonyServiceURL</param-name>
+            <param-value>http://192.168.17.128:8080/axis/services/TelephonyService</param-value>
+        </init-param>
+        <init-param>
+            <param-name>LDAPProviderURL</param-name>
+            <param-value>ldap://ldap.psu.edu:389/dc=psu,dc=edu</param-value>
+        </init-param>
+        <init-param>
+            <param-name>AlternateLDAPProviderURL</param-name>
+            <param-value>ldap://ldap.psu.edu:389/dc=psu,dc=edu</param-value>
+        </init-param>
+        <init-param>
+            <param-name>Switches</param-name>
+            <param-value>cmsim,switch2</param-value>
+        </init-param>
+        <init-param>
+            <param-name>cmsim_DigitsToDial</param-name>
+            <param-value>5</param-value>
+        </init-param>
+        <init-param>
+            <param-name>switch2_DigitsToDial</param-name>
+            <param-value>4</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Controller</servlet-name>
+        <url-pattern>/controller</url-pattern>
+    </servlet-mapping>
+
+	<session-config>
+		<session-timeout>720</session-timeout>
+	</session-config>
+	
+	<welcome-file-list>
+		<welcome-file>login.jsp</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+	</welcome-file-list>
+	
+<!--
+    <taglib>
+        <taglib-uri>
+	   http://jakarta.apache.org/tomcat/debug-taglib
+        </taglib-uri>
+        <taglib-location>
+           /WEB-INF/jsp/debug-taglib.tld
+        </taglib-location>
+    </taglib>
+-->
+</web-app>
